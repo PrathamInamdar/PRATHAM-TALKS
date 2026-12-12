@@ -3,45 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PRATHAM TALKS</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #100b20;
-      color: white;
-      display: grid;
-      place-items: center;
-      min-height: 100vh;
-    }
-    .app {
-      width: min(92%, 650px);
-      background: #1d1533;
-      padding: 28px;
-      border-radius: 18px;
-      text-align: center;
-    }
-    h1 { color: #c4a2ff; }
-    p { color: #d4cce5; }
-    button {
-      background: #8054d9;
-      color: white;
-      border: 0;
-      padding: 12px 22px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-  </style>
+  <title>PRATHAM TALKS - AI Chat</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="app">
-    <h1>PRATHAM TALKS</h1>
-    <p>Your AI conversation space.</p>
-    <p>Welcome! Your chatbot project starts here.</p>
-    <button onclick="alert('Welcome to PRATHAM TALKS!')">
-      Get Started
-    </button>
-  </main>
+
+  <div class="container">
+    <header>
+      <div class="logo">PRATHAM TALKS</div>
+      <button class="new-chat" onclick="newChat()">+ New Chat</button>
+    </header>
+
+    <main class="chat-area" id="chatArea">
+      <div class="welcome" id="welcome">
+        <h1>Welcome to PRATHAM TALKS</h1>
+        <p>Your AI conversation space.</p>
+      </div>
+    </main>
+
+    <form class="chat-form" id="chatForm">
+      <input
+        type="text"
+        id="messageInput"
+        placeholder="Ask me anything..."
+        autocomplete="off"
+        required
+      >
+      <button type="submit">Send</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("chatForm");
+    const input = document.getElementById("messageInput");
+    const chatArea = document.getElementById("chatArea");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const message = input.value.trim();
+      if (!message) return;
+
+      document.getElementById("welcome")?.remove();
+
+      const messageElement = document.createElement("div");
+      messageElement.className = "message user";
+      messageElement.textContent = message;
+
+      chatArea.appendChild(messageElement);
+      input.value = "";
+
+      chatArea.scrollTop = chatArea.scrollHeight;
+    });
+
+    function newChat() {
+      chatArea.innerHTML = `
+        <div class="welcome" id="welcome">
+          <h1>Welcome to PRATHAM TALKS</h1>
+          <p>Your AI conversation space.</p>
+        </div>
+      `;
+    }
+  </script>
+
 </body>
 </html>
