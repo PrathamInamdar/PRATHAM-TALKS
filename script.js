@@ -66,7 +66,8 @@ chatForm.addEventListener("submit", async function(event) {
         console.error("Chat error:", error);
 
         loadingMessage.textContent =
-            "Sorry! I couldn't connect to Gemini. Please try again.";
+    "Error: " + error.message;
+        
     } finally {
         if (submitButton) submitButton.disabled = false;
         userInput.focus();
