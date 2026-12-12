@@ -101,3 +101,13 @@ header {
     padding: 0 14px;
   }
 }
+.bot {
+  background: #302044;
+  margin-right: 15%;
+  border: 1px solid #7652a5;
+}
+
+.message {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
