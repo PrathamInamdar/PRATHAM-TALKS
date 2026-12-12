@@ -1,25 +1,44 @@
-const form = document.getElementById("chat-form");
-const input = document.getElementById("user-input");
+const chatForm = document.getElementById("chat-form");
+const userInput = document.getElementById("user-input");
 const chatArea = document.getElementById("chat-area");
+const newChatButton = document.getElementById("new-chat");
 
-form.addEventListener("submit", function(event) {
-    event.preventDefault();
+function addMessage(text, sender) {
+    const message = document.createElement("div");
 
-    const message = input.value.trim();
+    message.classList.add("message");
+    message.classList.add(sender);
 
-    if (message === "") return;
-
-    const userMessage = document.createElement("div");
-    userMessage.className = "message user";
-    userMessage.textContent = message;
-    chatArea.appendChild(userMessage);
-
-    input.value = "";
-
-    const botMessage = document.createElement("div");
-    botMessage.className = "message bot";
-    botMessage.textContent = "Hello! PRATHAM TALKS is working in demo mode.";
-    chatArea.appendChild(botMessage);
+    message.textContent = text;
+    chatArea.appendChild(message);
 
     chatArea.scrollTop = chatArea.scrollHeight;
+}
+
+chatForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const text = userInput.value.trim();
+
+    if (text === "") return;
+
+    addMessage(text, "user");
+
+    userInput.value = "";
+
+    setTimeout(function() {
+        addMessage(
+            "Hello! Welcome to PRATHAM TALKS. I'm currently in demo mode. Real AI connection is coming soon!",
+            "bot"
+        );
+    }, 700);
+});
+
+newChatButton.addEventListener("click", function() {
+    chatArea.innerHTML = "";
+
+    addMessage(
+        "Hello! Welcome to PRATHAM TALKS. How can I help you?",
+        "bot"
+    );
 });
