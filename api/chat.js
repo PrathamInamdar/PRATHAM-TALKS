@@ -18,7 +18,7 @@ export default async function handler(req, res) {
 
     if (!apiKey) {
       return res.status(500).json({
-        error: "AI service is not configured yet."
+        error: "GEMINI_API_KEY is missing in Vercel."
       });
     }
 
@@ -41,8 +41,12 @@ export default async function handler(req, res) {
     const data = await response.json();
 
     if (!response.ok) {
+      console.error("Gemini API error:", response.status, data);
+
       return res.status(502).json({
-        error: "The AI service could not respond."
+        error: data.error?.message ||
+          "Gemini API error. Check your API key and quota.",
+        geminiStatus: response.status
       });
     }
 
@@ -54,8 +58,10 @@ export default async function handler(req, res) {
     return res.status(200).json({ answer });
 
   } catch (error) {
+    console.error("Backend error:", error);
+
     return res.status(500).json({
-      error: "Something went wrong."
+      error: "Backend error: " + error.message
     });
   }
 }
