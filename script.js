@@ -12,7 +12,7 @@ function addMessage(role, message, save = true) {
     messageDiv.textContent = message;
     chatArea.appendChild(messageDiv);
 
-    if (save) {
+    if (save && typeof saveChatMessage === "function") {
         saveChatMessage(role, message);
     }
 
@@ -23,33 +23,45 @@ function showWelcome() {
     if (chatArea.children.length === 0) {
         addMessage(
             "bot",
-            "Hello! Welcome to PRATHAM TALKS. How can I help you today?",
+            "Hello! Welcome to PRATHAM TALKS. How can I help you?",
             false
         );
     }
 }
 
-chatForm.addEventListener("submit", function(event) {
-    event.preventDefault();
+if (chatForm && userInput && chatArea) {
+    chatForm.addEventListener("submit", function(event) {
+        event.preventDefault();
 
-    const message = userInput.value.trim();
-    if (!message) return;
+        const message = userInput.value.trim();
+        if (!message) return;
 
-    addMessage("user", message);
-    userInput.value = "";
+        addMessage("user", message);
+        userInput.value = "";
 
-    setTimeout(function() {
-        addMessage(
-            "bot",
-            "Thanks for your message! I'm currently running in demo mode. Real AI connection is coming soon."
-        );
-    }, 1000);
-});
+        setTimeout(function() {
+            addMessage(
+                "bot",
+                "Thanks for your message! PRATHAM TALKS is currently in demo mode."
+            );
+        }, 500);
+    });
+}
 
-newChatButton.addEventListener("click", function() {
-    clearChatHistory();
-    showWelcome();
-});
+if (newChatButton) {
+    newChatButton.addEventListener("click", function() {
+        if (typeof clearChatHistory === "function") {
+            clearChatHistory();
+        } else {
+            chatArea.innerHTML = "";
+        }
 
-loadChatHistory();
+        showWelcome();
+    });
+}
+
+if (typeof loadChatHistory === "function") {
+    loadChatHistory();
+}
+
 showWelcome();
