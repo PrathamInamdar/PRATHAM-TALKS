@@ -1,39 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PRATHAM TALKS - AI Chat</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRATHAM TALKS</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="container">
-    <header>
-      <div class="logo">PRATHAM TALKS</div>
-      <button class="new-chat" onclick="newChat()">+ New Chat</button>
-    </header>
+    <div class="container">
+        <header>
+            <h1>PRATHAM TALKS</h1>
+            <button id="new-chat" type="button">New Chat</button>
+        </header>
 
-    <main class="chat-area" id="chatArea">
-      <div class="welcome" id="welcome">
-        <h1>Welcome to PRATHAM TALKS</h1>
-        <p>Your AI conversation space.</p>
-      </div>
-    </main>
+        <main id="chat-area" class="chat-area">
+            <div class="message bot">
+                Hello! Welcome to PRATHAM TALKS. How can I help you?
+            </div>
+        </main>
 
-    <form class="chat-form" id="chatForm">
-      <input
-        type="text"
-        id="messageInput"
-        placeholder="Ask me anything..."
-        autocomplete="off"
-        required
-      >
-      <button type="submit">Send</button>
-    </form>
-  </div>
-<script src="history.js"></script>
-<script src="script.js"></script>
-  
+        <form id="chat-form">
+            <input
+                type="text"
+                id="user-input"
+                placeholder="Ask me anything..."
+                autocomplete="off"
+                required
+            >
+            <button type="submit">Send</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
