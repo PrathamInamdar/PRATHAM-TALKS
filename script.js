@@ -1,51 +1,42 @@
-const form = document.getElementById("chatForm");
-const input = document.getElementById("messageInput");
-const chatArea = document.getElementById("chatArea");
+const chatForm = document.getElementById("chat-form");
+const userInput = document.getElementById("user-input");
+const chatArea = document.getElementById("chat-area");
+const newChatButton = document.getElementById("new-chat");
 
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
+function addMessage(role, message) {
+    const messageDiv = document.createElement("div");
 
-  const message = input.value.trim();
-  if (!message) return;
+    messageDiv.className =
+        role === "user" ? "message user" : "message bot";
 
-  document.getElementById("welcome")?.remove();
+    messageDiv.textContent = message;
+    chatArea.appendChild(messageDiv);
 
-  addMessage(message, "user");
-  input.value = "";
-  input.disabled = true;
+    saveChatMessage(role, message);
 
-  const typing = document.createElement("div");
-  typing.className = "message";
-  typing.textContent = "PRATHAM TALKS is typing...";
-  chatArea.appendChild(typing);
+    chatArea.scrollTop = chatArea.scrollHeight;
+}
 
-  await new Promise(resolve => setTimeout(resolve, 1000));
+chatForm.addEventListener("submit", function(event) {
+    event.preventDefault();
 
-  typing.remove();
+    const message = userInput.value.trim();
 
-  addMessage(
-    "This is a demo response. Real AI connection is coming soon!",
-    "bot"
-  );
+    if (!message) return;
 
-  input.disabled = false;
-  input.focus();
+    addMessage("user", message);
+    userInput.value = "";
+
+    setTimeout(function() {
+        addMessage(
+            "bot",
+            "Hello! Welcome to PRATHAM TALKS. This is a demo response. Real AI connection is coming soon!"
+        );
+    }, 1000);
 });
 
-function addMessage(text, sender) {
-  const element = document.createElement("div");
-  element.className = "message " + sender;
-  element.textContent = text;
-  chatArea.appendChild(element);
-  chatArea.scrollTop = chatArea.scrollHeight;
-}
+newChatButton.addEventListener("click", function() {
+    clearChatHistory();
+});
 
-function newChat() {
-  chatArea.innerHTML = `
-    <div class="welcome" id="welcome">
-      <h1>Welcome to PRATHAM TALKS</h1>
-      <p>Your AI conversation space.</p>
-    </div>
-  `;
-}
-console.log("PRATHAM TALKS JavaScript loaded!");
+loadChatHistory();
