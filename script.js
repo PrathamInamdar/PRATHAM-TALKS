@@ -48,3 +48,4 @@ function newChat() {
     </div>
   `;
 }
+console.log("PRATHAM TALKS JavaScript loaded!");
