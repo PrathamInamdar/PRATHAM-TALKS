@@ -1,0 +1,10 @@
+{
+  "name": "PRATHAM TALKS",
+  "short_name": "PRATHAM",
+  "description": "Your AI-powered conversation assistant",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#111827",
+  "orientation": "portrait"
+}
