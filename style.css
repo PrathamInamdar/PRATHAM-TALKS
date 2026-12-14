@@ -111,3 +111,26 @@ header {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+#user-input {
+    flex: 1;
+    width: 100%;
+    max-width: 700px;
+    height: 55px;
+    padding: 12px 20px;
+    font-size: 17px;
+    color: white;
+    background-color: #30343b;
+    border: 1px solid #4b5563;
+    border-radius: 30px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+#user-input::placeholder {
+    color: #b0b0b0;
+}
+
+#user-input:focus {
+    border-color: #6b7280;
+    background-color: #363b44;
+}
