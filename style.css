@@ -63,6 +63,7 @@ header {
   margin: 12px 0;
   line-height: 1.5;
   overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 
 .user {
@@ -70,67 +71,71 @@ header {
   margin-left: 15%;
 }
 
-.chat-form {
-  display: flex;
-  gap: 10px;
-  padding: 15px 0;
-}
-
-.chat-form input {
-  flex: 1;
-  min-width: 0;
-  padding: 15px;
-  border: 1px solid #55416f;
-  border-radius: 12px;
-  background: #211832;
-  color: white;
-  outline: none;
-}
-
-.chat-form button {
-  background: #8054d9;
-  color: white;
-  border: none;
-  padding: 0 22px;
-  border-radius: 12px;
-  cursor: pointer;
-}
-
-@media (max-width: 500px) {
-  .chat-form button {
-    padding: 0 14px;
-  }
-}
 .bot {
   background: #302044;
   margin-right: 15%;
   border: 1px solid #7652a5;
 }
 
-.message {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+/* SEARCH BAR */
+#chat-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  background: #30343b;
+  border: 1px solid #4b5563;
+  border-radius: 35px;
+  width: 100%;
 }
+
 #user-input {
-    flex: 1;
-    width: 100%;
-    max-width: 700px;
-    height: 55px;
-    padding: 12px 20px;
-    font-size: 17px;
-    color: white;
-    background-color: #30343b;
-    border: 1px solid #4b5563;
-    border-radius: 30px;
-    outline: none;
-    box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 12px 16px;
+  font-size: 16px;
+  color: white;
+  background: transparent;
+  border: none;
+  outline: none;
 }
 
 #user-input::placeholder {
-    color: #b0b0b0;
+  color: #b0b0b0;
 }
 
 #user-input:focus {
-    border-color: #6b7280;
-    background-color: #363b44;
+  background: transparent;
+}
+
+/* DARK GREY SEND BUTTON */
+#send-button {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  background: #252a31;
+  color: white;
+  border: 1px solid #4b5563;
+  border-radius: 50%;
+  font-size: 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+#send-button:hover {
+  background: #414751;
+}
+
+@media (max-width: 500px) {
+  .container {
+    padding: 12px;
+  }
+
+  #user-input {
+    font-size: 15px;
+  }
 }
