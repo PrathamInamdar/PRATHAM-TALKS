@@ -86,3 +86,44 @@ newChatButton.addEventListener("click", function() {
     userInput.value = "";
     userInput.focus();
 });
+// Voice to text feature
+const micButton = document.getElementById("mic-button");
+
+const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+if (SpeechRecognition) {
+    const recognition = new SpeechRecognition();
+
+    recognition.lang = "en-IN";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    micButton.addEventListener("click", function() {
+        recognition.start();
+        micButton.textContent = "🔴";
+        micButton.disabled = true;
+    });
+
+    recognition.onresult = function(event) {
+        const transcript = event.results[0][0].transcript;
+        userInput.value = transcript;
+        userInput.focus();
+    };
+
+    recognition.onend = function() {
+        micButton.textContent = "🎤";
+        micButton.disabled = false;
+    };
+
+    recognition.onerror = function(event) {
+        console.error("Voice error:", event.error);
+        micButton.textContent = "🎤";
+        micButton.disabled = false;
+    };
+
+} else {
+    micButton.addEventListener("click", function() {
+        alert("Voice typing is not supported in this browser. Try Google Chrome.");
+    });
+}
