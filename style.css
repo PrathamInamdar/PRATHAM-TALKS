@@ -159,3 +159,15 @@ header {
     opacity: 0.5;
     cursor: not-allowed;
 }
+#image-button {
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    background: linear-gradient(135deg, #8054d9, #a66cff);
+    color: white;
+    border: 1px solid #b995ff;
+    border-radius: 50%;
+    font-size: 21px;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(166, 108, 255, 0.45);
+}
