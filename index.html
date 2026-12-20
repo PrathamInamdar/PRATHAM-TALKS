@@ -47,10 +47,23 @@
                 autocomplete="off"
                 required
             >
+<!-- Picture Upload -->
+<input
+    type="file"
+    id="image-input"
+    accept="image/*"
+    capture="environment"
+    hidden
+>
 
-            <button type="button" id="mic-button" title="Speak">
-                🎤
-            </button>
+<button type="button" id="image-button" title="Upload Picture">
+    📷
+</button>
+
+<button type="button" id="mic-button" title="Speak">
+    🎤
+</button>
+
 
             <button type="submit" id="send-button">➤</button>
 
