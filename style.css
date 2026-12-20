@@ -109,26 +109,7 @@ header {
   background: transparent;
 }
 
-/* DARK GREY SEND BUTTON */
-#send-button {
-  flex-shrink: 0;
-  width: 46px;
-  height: 46px;
-  background: #252a31;
-  color: white;
-  border: 1px solid #4b5563;
-  border-radius: 50%;
-  font-size: 22px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.2s;
-}
 
-#send-button:hover {
-  background: #414751;
-}
 
 @media (max-width: 500px) {
   .container {
@@ -139,35 +120,42 @@ header {
     font-size: 15px;
   }
 }
+/* PURPLE GLOW - SEND & MICROPHONE BUTTONS */
+#send-button,
 #mic-button {
-    background: #30343b;
-    color: white;
-    border: 1px solid #4b5563;
-    border-radius: 50%;
-    width: 48px;
-    height: 48px;
-    cursor: pointer;
-    font-size: 20px;
     flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    background: linear-gradient(135deg, #8054d9, #a66cff);
+    color: white;
+    border: 1px solid #b995ff;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 12px rgba(166, 108, 255, 0.45);
+    transition: all 0.25s ease;
 }
 
+/* HOVER EFFECT */
+#send-button:hover,
 #mic-button:hover {
-    background: #454b55;
+    background: linear-gradient(135deg, #9565ed, #bd8aff);
+    box-shadow: 0 0 20px rgba(166, 108, 255, 0.7);
+    transform: scale(1.07);
 }
 
+/* CLICK EFFECT */
+#send-button:active,
+#mic-button:active {
+    transform: scale(0.94);
+}
+
+/* DISABLED EFFECT */
+#send-button:disabled,
 #mic-button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
-}
-
-#send-button {
-    background: #30343b;
-    color: white;
-    border: none;
-    border-radius: 50%;
-    width: 48px;
-    height: 48px;
-    cursor: pointer;
-    font-size: 22px;
-    flex-shrink: 0;
 }
