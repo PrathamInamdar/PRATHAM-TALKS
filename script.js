@@ -127,3 +127,57 @@ if (SpeechRecognition) {
         alert("Voice typing is not supported in this browser. Try Google Chrome.");
     });
 }
+// IMAGE UPLOAD FEATURE
+const imageButton = document.getElementById("image-button");
+const imageInput = document.getElementById("image-input");
+
+if (imageButton && imageInput) {
+
+    imageButton.addEventListener("click", function() {
+        imageInput.click();
+    });
+
+    imageInput.addEventListener("change", function() {
+
+        const file = imageInput.files[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+            alert("Please select an image.");
+            imageInput.value = "";
+            return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+            alert("Please select an image smaller than 5 MB.");
+            imageInput.value = "";
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function(event) {
+
+            const imageMessage = document.createElement("div");
+            imageMessage.classList.add("message", "user");
+
+            const image = document.createElement("img");
+            image.src = event.target.result;
+            image.alt = "Uploaded picture";
+            image.style.maxWidth = "220px";
+            image.style.width = "100%";
+            image.style.borderRadius = "12px";
+            image.style.display = "block";
+
+            imageMessage.appendChild(image);
+            chatArea.appendChild(imageMessage);
+
+            chatArea.scrollTop = chatArea.scrollHeight;
+
+        };
+
+        reader.readAsDataURL(file);
+        imageInput.value = "";
+    });
+}
