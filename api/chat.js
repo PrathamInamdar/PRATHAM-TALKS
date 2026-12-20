@@ -6,11 +6,11 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { message } = req.body || {};
+    const { message, image } = req.body || {};
 
-    if (!message || typeof message !== "string") {
+    if ((!message || typeof message !== "string") && !image) {
       return res.status(400).json({
-        error: "Please enter a message."
+        error: "Please enter a message or upload an image."
       });
     }
 
@@ -19,6 +19,45 @@ export default async function handler(req, res) {
     if (!apiKey) {
       return res.status(500).json({
         error: "GEMINI_API_KEY is missing in Vercel."
+      });
+    }
+
+    const parts = [];
+
+    // Add image if provided
+    if (image) {
+      const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ];
+
+      if (
+        !allowedTypes.includes(image.mimeType) ||
+        typeof image.data !== "string" ||
+        image.data.length > 4 * 1024 * 1024
+      ) {
+        return res.status(400).json({
+          error: "Invalid image. Please upload a smaller JPG, PNG, or WebP image."
+        });
+      }
+
+      parts.push({
+        inlineData: {
+          mimeType: image.mimeType,
+          data: image.data
+        }
+      });
+    }
+
+    // Add text if provided
+    if (message && message.trim()) {
+      parts.push({
+        text: message
+      });
+    } else if (image) {
+      parts.push({
+        text: "Describe this image and explain what you can see."
       });
     }
 
@@ -33,7 +72,7 @@ export default async function handler(req, res) {
         body: JSON.stringify({
           contents: [{
             role: "user",
-            parts: [{ text: message }]
+            parts: parts
           }],
           generationConfig: {
             maxOutputTokens: 2048
